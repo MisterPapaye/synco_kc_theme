@@ -1,0 +1,33 @@
+{
+    "name": "synco-kc-theme",
+    "version": "0.0.0",
+    "private": true,
+    "description": "Thème Keycloak de Synco (Keycloakify)",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc && vite build",
+        "build-keycloak-theme": "npm run build && keycloakify build",
+        "storybook": "storybook dev -p 6006",
+        "format": "prettier . --write"
+    },
+    "dependencies": {
+        "keycloakify": "^11.16.4",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1"
+    },
+    "devDependencies": {
+        "@storybook/react": "^8.6.0",
+        "@storybook/react-vite": "^8.6.0",
+        "storybook": "^8.6.0",
+        "@types/react": "^18.3.0",
+        "@types/react-dom": "^18.3.0",
+        "@vitejs/plugin-react": "^4.3.0",
+        "prettier": "3.3.1",
+        "typescript": "^5.6.0",
+        "vite": "^5.4.0"
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    }
+}

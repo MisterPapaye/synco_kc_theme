@@ -1,0 +1,7 @@
+/node_modules
+/dist
+/dist_keycloak
+/storybook-static
+/.vscode
+*.log
+.DS_Store
