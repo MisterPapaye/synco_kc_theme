@@ -17,7 +17,14 @@ export const { getKcContextMock } = createGetKcContextMock({
     kcContextExtension,
     kcContextExtensionPerPage,
     overrides: {},
-    overridesPerPage: {}
+    overridesPerPage: {
+        // Le profil d'exemple de Keycloakify n'accepte que les adresses gmail.com (validateur pattern).
+        // Synco accepte toute adresse : seule la validation e-mail reste. En production, c'est la
+        // configuration du profil utilisateur du realm qui décide, pas le thème.
+        "register.ftl": {
+            profile: { attributesByName: { email: { validators: { pattern: undefined } } } }
+        }
+    }
 });
 
 export function createKcPageStory<PageId extends KcContext["pageId"]>(params: {
