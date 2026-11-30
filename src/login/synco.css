@@ -1,0 +1,1352 @@
+/*
+ * Thème Keycloak de Synco : la DA de synco_app (src/style.css) transposée.
+ *
+ * Mise en page : celle de DesktopLogin.vue, l'écran d'où l'on arrive ici. À gauche un champ de vert
+ * profond avec un morceau de l'app (un salon chiffré) ; à droite, une question et une action.
+ *
+ * Keycloakify ajoute toujours la clé de classe elle-même (kcInputClass, kcLabelClass…) sur chaque
+ * élément : on style ces noms directement, ce qui couvre aussi les ~45 pages Keycloak qu'on ne
+ * réécrit pas. Seules les icônes sont remappées (classes.ts).
+ *
+ * Thème : Keycloak ignore le choix fait dans l'app, on suit donc celui du système. Le sombre est le
+ * défaut de Synco ; le clair reprend la palette sauge de body.light.
+ */
+
+:root {
+    --primary: #16ac77;
+    --primary-hover: #128a60;
+    --primary-rgb: 22, 172, 119;
+    --on-primary: #ffffff;
+
+    --bg: #121214;
+    --bg2: #09090a;
+    --bg3: #000000;
+
+    --text: #ffffff;
+    --text2: rgba(255, 255, 255, 0.6);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --field-border: rgba(255, 255, 255, 0.14);
+    --surface-sunken: rgba(0, 0, 0, 0.3);
+
+    --danger: #f87171;
+    --danger-bg: rgba(239, 68, 68, 0.08);
+    --danger-border: rgba(239, 68, 68, 0.25);
+    --warning: #fbbf24;
+    --warning-bg: rgba(245, 158, 11, 0.08);
+    --warning-border: rgba(245, 158, 11, 0.25);
+    --success: #34d399;
+    --success-bg: rgba(var(--primary-rgb), 0.1);
+    --success-border: rgba(var(--primary-rgb), 0.3);
+    --info: var(--text2);
+    --info-bg: rgba(255, 255, 255, 0.04);
+    --info-border: var(--border-color);
+
+    --glow: rgba(var(--primary-rgb), 0.5);
+    --glow-soft: rgba(var(--primary-rgb), 0.2);
+
+    /* Le champ de marque reste vert profond dans les deux thèmes, comme sur DesktopLogin. */
+    --brand-bg: #062d1f;
+    --brand-ink: #eafff5;
+    --brand-ink2: rgba(234, 255, 245, 0.68);
+    --brand-line: rgba(234, 255, 245, 0.12);
+    --brand-lock: #6ee7b7;
+
+    --radius: 12px;
+    --font: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --primary: #0b7a53;
+        --primary-hover: #08603f;
+        --primary-rgb: 11, 122, 83;
+
+        --bg: #f5f8f6;
+        --bg2: #ffffff;
+        --bg3: #e6ece8;
+
+        --text: #0f1b15;
+        --text2: #46544d;
+        --border-color: rgba(15, 40, 28, 0.14);
+        --field-border: rgba(15, 40, 28, 0.18);
+        --surface-sunken: #dde5e0;
+
+        --danger: #b42318;
+        --danger-bg: #fff1f0;
+        --danger-border: #f5c2bd;
+        --warning: #92400e;
+        --warning-bg: #fffbeb;
+        --warning-border: #fde68a;
+        --success: #0b7a53;
+        --success-bg: #e8f6ef;
+        --success-border: #b9e5cf;
+        --info-bg: #eef3f0;
+
+        --glow: rgba(var(--primary-rgb), 0.22);
+        --glow-soft: rgba(var(--primary-rgb), 0.12);
+
+        color-scheme: light;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: rgba(var(--primary-rgb), 0.35);
+}
+
+/* ---------------------------------------------------------------- cadre */
+
+.sy-root {
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    min-height: 100dvh;
+    background: var(--bg);
+}
+
+/* ---------- moitié gauche : un champ de vert profond ---------- */
+
+.sy-brand {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem 3rem;
+    overflow: hidden;
+    background: var(--brand-bg);
+    color: var(--brand-ink);
+}
+
+.sy-brand-logo {
+    height: 2rem;
+    width: auto;
+    align-self: flex-start;
+}
+
+.sy-brand-body {
+    margin-top: auto;
+}
+
+.sy-brand-title {
+    font-size: 2.25rem;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+}
+
+.sy-brand-sub {
+    margin-top: 0.875rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--brand-ink2);
+    max-width: 34ch;
+}
+
+/* Le fragment déborde à droite et en bas : un morceau de l'app, pas une carte posée au milieu. */
+.sy-fragment {
+    margin-top: 2.25rem;
+    margin-right: -4.5rem;
+    margin-bottom: -4rem;
+    padding-bottom: 3rem;
+    border-radius: 1rem;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--brand-line);
+}
+
+.sy-fragment-head {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--brand-line);
+    font-size: 0.8125rem;
+}
+
+.sy-fragment-channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    font-weight: 700;
+}
+
+.sy-fragment-lock {
+    color: var(--brand-lock);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.sy-fragment-msgs {
+    display: grid;
+    gap: 1.125rem;
+    padding: 1.25rem 1.25rem 0;
+}
+
+.sy-fragment-msgs li {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.sy-msg-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+}
+
+.sy-msg-meta time {
+    font-size: 0.6875rem;
+    color: var(--brand-ink2);
+    font-variant-numeric: tabular-nums;
+}
+
+.sy-msg-text {
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    opacity: 0.9;
+}
+
+.sy-msg-file {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--brand-line);
+    font-size: 0.75rem;
+    color: var(--brand-ink2);
+}
+
+/* Initiale sur une teinte pâle propre à chaque personne (identité, pas décor). */
+.sy-avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: hsl(var(--h) 60% 18%);
+    background: hsl(var(--h) 55% 78%);
+}
+
+/* ---------- moitié droite ---------- */
+
+.sy-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding: 1.5rem 2.5rem;
+    background: var(--bg);
+}
+
+.sy-panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    min-height: 2.5rem;
+}
+
+.sy-panel-logo {
+    display: none;
+    height: 1.75rem;
+    width: auto;
+    margin-right: auto;
+}
+
+/* Deux logos (texte blanc / texte sombre) : on n'affiche que celui du thème. */
+.sy-logo-light {
+    display: none;
+}
+
+@media (prefers-color-scheme: light) {
+    .sy-logo-dark {
+        display: none;
+    }
+
+    .sy-logo-light {
+        display: inline;
+    }
+}
+
+.sy-panel-main {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding-block: 2rem 3rem;
+}
+
+.sy-panel-inner {
+    width: 100%;
+    max-width: 25rem;
+}
+
+.sy-foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--text2);
+}
+
+/* ---------------------------------------------------------------- titre */
+
+.sy-header {
+    margin-bottom: 2rem;
+}
+
+/* Le titre de Synco : majuscules, gras, un mot en vert (OrgSelection, OrgHome). */
+#kc-page-title {
+    font-size: 2rem;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--text);
+}
+
+#kc-page-title .sy-accent {
+    color: var(--primary);
+    font-style: normal;
+}
+
+.sy-subtitle {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--text2);
+}
+
+/* L'identifiant déjà saisi, sur les étapes suivantes (mot de passe, OTP…). */
+.sy-attempted {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 0.5rem 0.5rem 0.5rem 0.625rem;
+    border-radius: var(--radius);
+    background: var(--bg2);
+    border: 1px solid var(--border-color);
+}
+
+.sy-attempted .sy-avatar {
+    --h: 152;
+}
+
+.sy-attempted-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.sy-attempted a {
+    flex: none;
+    padding: 0.375rem 0.625rem;
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.sy-attempted a:hover {
+    text-decoration: none;
+    background: var(--glow-soft);
+}
+
+/* ---------------------------------------------------------------- langue */
+
+.sy-locale {
+    position: relative;
+}
+
+.sy-locale summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text2);
+    cursor: pointer;
+    list-style: none;
+    transition:
+        color 0.15s ease,
+        background 0.15s ease;
+}
+
+.sy-locale summary::-webkit-details-marker {
+    display: none;
+}
+
+.sy-locale summary:hover,
+.sy-locale[open] summary {
+    color: var(--text);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.sy-locale ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.375rem);
+    z-index: 10;
+    min-width: 11rem;
+    max-height: 18rem;
+    overflow-y: auto;
+    padding: 0.375rem;
+    border-radius: var(--radius);
+    background: var(--bg2);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+}
+
+.sy-locale a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: var(--text);
+}
+
+.sy-locale a:hover,
+.sy-locale a[aria-current="true"] {
+    text-decoration: none;
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.sy-locale a[aria-current="true"] {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- alertes */
+
+.kcAlertClass {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    margin-bottom: 1.5rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    border: 1px solid var(--info-border);
+    background: var(--info-bg);
+    color: var(--text);
+}
+
+.kcAlertClass .sy-alert-icon {
+    flex: none;
+    margin-top: 0.05rem;
+    font-size: 1rem;
+    color: var(--info);
+}
+
+.kcAlertClass.alert-error {
+    border-color: var(--danger-border);
+    background: var(--danger-bg);
+}
+
+.kcAlertClass.alert-error .sy-alert-icon {
+    color: var(--danger);
+}
+
+.kcAlertClass.alert-warning {
+    border-color: var(--warning-border);
+    background: var(--warning-bg);
+}
+
+.kcAlertClass.alert-warning .sy-alert-icon {
+    color: var(--warning);
+}
+
+.kcAlertClass.alert-success {
+    border-color: var(--success-border);
+    background: var(--success-bg);
+}
+
+.kcAlertClass.alert-success .sy-alert-icon {
+    color: var(--success);
+}
+
+/* ---------------------------------------------------------------- formulaires */
+
+.kcFormClass,
+#kc-form-login,
+#kc-register-form {
+    display: grid;
+    gap: 1.125rem;
+}
+
+.kcFormGroupClass {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.kcFormGroupClass + .kcFormGroupClass {
+    margin-top: 1.125rem;
+}
+
+.kcFormClass > .kcFormGroupClass + .kcFormGroupClass,
+#kc-form-login > .kcFormGroupClass + .kcFormGroupClass,
+#kc-register-form > .kcFormGroupClass + .kcFormGroupClass {
+    margin-top: 0;
+}
+
+/* Les libellés de synco_app : petits, gras, en majuscules espacées (UserSettings, OrgSelection). */
+.kcLabelClass {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text2);
+}
+
+.kcLabelWrapperClass {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.kcLabelWrapperClass .required,
+.kcLabelClass + .required,
+.required {
+    color: var(--primary);
+    margin-left: 0.2em;
+}
+
+.kcInputWrapperClass {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.kcInputClass,
+.kcTextareaClass,
+select.kcInputClass {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    font: inherit;
+    font-size: 0.9375rem;
+    color: var(--text);
+    background: var(--bg2);
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius);
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+    appearance: none;
+}
+
+.kcTextareaClass {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+select.kcInputClass {
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M1.6 5.1a.5.5 0 0 1 .7 0L8 10.8l5.7-5.7a.5.5 0 0 1 .7.7l-6 6a.5.5 0 0 1-.7 0l-6-6a.5.5 0 0 1 0-.7z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+}
+
+.kcInputClass::placeholder {
+    color: var(--text2);
+}
+
+.kcInputClass:hover {
+    border-color: color-mix(in srgb, var(--text) 25%, transparent);
+}
+
+.kcInputClass:focus,
+.kcTextareaClass:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+}
+
+.kcInputClass[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+.kcInputClass[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 1px var(--danger);
+}
+
+.kcInputClass[readonly],
+.kcInputClass:disabled {
+    color: var(--text2);
+    background: var(--surface-sunken);
+    cursor: not-allowed;
+}
+
+/* Champ avec icône en tête (pages réécrites) : pl-11 comme dans UserSettings. */
+.sy-field {
+    position: relative;
+}
+
+.sy-field > .bi {
+    position: absolute;
+    left: 1rem;
+    top: 0;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    color: var(--text2);
+    pointer-events: none;
+    transition: color 0.15s ease;
+}
+
+.sy-field > .kcInputClass,
+.sy-field > .kcInputGroup > .kcInputClass {
+    padding-left: 2.75rem;
+}
+
+.sy-field:focus-within > .bi {
+    color: var(--primary);
+}
+
+.sy-field > .kcInputGroup {
+    position: static;
+}
+
+/* Mot de passe + bouton œil */
+.kcInputGroup {
+    position: relative;
+    display: block;
+}
+
+.kcInputGroup > .kcInputClass {
+    padding-right: 3rem;
+}
+
+.kcFormPasswordVisibilityButtonClass {
+    position: absolute;
+    right: 0.375rem;
+    top: 0.375rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text2);
+    font-size: 1rem;
+    cursor: pointer;
+    transition:
+        color 0.15s ease,
+        background 0.15s ease;
+}
+
+.kcFormPasswordVisibilityButtonClass:hover {
+    color: var(--text);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.kcInputErrorMessageClass,
+#input-error,
+[id^="input-error"] {
+    display: block;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--danger);
+}
+
+.kcInputHelperTextBeforeClass,
+.kcInputHelperTextAfterClass {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--text2);
+}
+
+.kcFormGroupHeader {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Cases à cocher et radios */
+.kcCheckboxInputClass,
+.kcCheckInputClass,
+.kcInputClassCheckboxInput,
+.kcInputClassRadioInput,
+#rememberMe,
+input[type="checkbox"],
+input[type="radio"] {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    flex: none;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.checkbox label,
+.kcCheckLabelClass,
+.kcInputClassCheckboxLabel,
+.kcInputClassRadioLabel,
+.sy-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.kcInputClassCheckbox,
+.kcInputClassRadio {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+/* Rangée « se souvenir de moi / mot de passe oublié » et liens de retour */
+.kcFormSettingClass {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+}
+
+.kcFormOptionsWrapperClass {
+    font-size: 0.875rem;
+}
+
+.kcFormSettingClass > .kcFormButtonsClass,
+.kcFormSettingClass > #kc-form-buttons {
+    flex-basis: 100%;
+}
+
+#kc-form-options {
+    font-size: 0.875rem;
+}
+
+.kcFormButtonsClass,
+#kc-form-buttons {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+/* ---------------------------------------------------------------- boutons */
+
+/* button.primary de synco_app, avec l'ombre verte de ConnectionErrorScreen. */
+.kcButtonClass {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.7em 1.6em;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    cursor: pointer;
+    overflow: hidden;
+    text-decoration: none;
+    transition:
+        background-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.1s ease-in-out,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.kcButtonClass:hover {
+    text-decoration: none;
+}
+
+.kcButtonClass:active {
+    transform: scale(0.97);
+}
+
+.kcButtonPrimaryClass {
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 0 8px 20px -8px var(--glow);
+}
+
+.kcButtonPrimaryClass:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 10px 26px -8px var(--glow);
+}
+
+/* button.second de synco_app : contour vert, se remplit au survol. */
+.kcButtonDefaultClass,
+.kcButtonSecondaryClass {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--primary);
+}
+
+.kcButtonDefaultClass:hover,
+.kcButtonSecondaryClass:hover {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.kcButtonBlockClass {
+    width: 100%;
+}
+
+.kcButtonClass:disabled {
+    filter: grayscale(1);
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Bouton en cours d'envoi : le libellé laisse place au spinner de synco_app (button.loader). */
+.kcButtonClass.sy-loading {
+    color: transparent !important;
+    pointer-events: none;
+    filter: none;
+    opacity: 1;
+}
+
+.kcButtonClass.sy-loading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: sy-spin 0.8s linear infinite;
+}
+
+.kcButtonClass .bi {
+    font-size: 0.9em;
+    transition: transform 0.3s ease-in-out;
+}
+
+.kcButtonPrimaryClass:hover .bi-arrow-right {
+    transform: translateX(3px);
+}
+
+@keyframes sy-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------------------------------------------------------------- bas de carte */
+
+/* « Pas encore de compte ? Créer un compte » */
+.kcSignUpClass {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9375rem;
+    color: var(--text2);
+    text-align: center;
+}
+
+.kcSignUpClass a {
+    font-weight: 700;
+}
+
+#kc-select-try-another-way-form {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+/* ---------------------------------------------------------------- fournisseurs d'identité */
+
+.kcFormSocialAccountSectionClass {
+    margin-top: 1.75rem;
+}
+
+.kcFormSocialAccountSectionClass hr {
+    display: none;
+}
+
+.kcFormSocialAccountSectionClass h2,
+.sy-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text2);
+}
+
+.kcFormSocialAccountSectionClass h2::before,
+.kcFormSocialAccountSectionClass h2::after,
+.sy-divider::before,
+.sy-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.kcFormSocialAccountListClass {
+    display: grid;
+    gap: 0.625rem;
+}
+
+.kcFormSocialAccountListGridClass {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kcFormSocialAccountListButtonClass {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 2.875rem;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--field-border);
+    background: var(--bg2);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition:
+        border-color 0.15s ease,
+        background 0.15s ease;
+}
+
+.kcFormSocialAccountListButtonClass:hover {
+    text-decoration: none;
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 8%, var(--bg2));
+}
+
+.kcCommonLogoIdP {
+    font-size: 1.125rem;
+}
+
+/* ---------------------------------------------------------------- choix d'une méthode (OTP, authentificateur) */
+
+.kcLoginOTPListClass,
+.kcSelectAuthListClass {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.kcLoginOTPListClass {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.kcLoginOTPListInputClass {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.kcLoginOTPListClass > label,
+.kcLoginOTPListItemHeaderClass {
+    cursor: pointer;
+}
+
+.kcLoginOTPListItemHeaderClass {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--field-border);
+    background: var(--bg2);
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.kcLoginOTPListInputClass:checked + .kcLoginOTPListItemHeaderClass,
+.kcLoginOTPListInputClass:checked + label .kcLoginOTPListItemHeaderClass {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+}
+
+.kcLoginOTPListInputClass:focus-visible + .kcLoginOTPListItemHeaderClass {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.kcLoginOTPListItemIconClass {
+    color: var(--primary);
+}
+
+.kcSelectAuthListItemClass {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--field-border);
+    background: var(--bg2);
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+.kcSelectAuthListItemClass:hover {
+    border-color: var(--primary);
+    text-decoration: none;
+}
+
+.kcSelectAuthListItemIconClass {
+    flex: none;
+    color: var(--primary);
+    font-size: 1.25rem;
+}
+
+.kcSelectAuthListItemBodyClass {
+    flex: 1;
+    min-width: 0;
+}
+
+.kcSelectAuthListItemHeadingClass,
+.kcSelectAuthListItemTitle {
+    font-weight: 700;
+}
+
+.kcSelectAuthListItemDescriptionClass {
+    font-size: 0.8125rem;
+    color: var(--text2);
+}
+
+.kcSelectAuthListItemArrowIconClass {
+    color: var(--text2);
+}
+
+/* ---------------------------------------------------------------- configuration TOTP */
+
+#kc-totp-settings {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-left: 1.25rem;
+    list-style: decimal;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+#kc-totp-settings > li::marker {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+#kc-totp-supported-apps {
+    margin-top: 0.5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+    color: var(--text2);
+}
+
+#kc-totp-secret-qr-code {
+    display: block;
+    margin-top: 0.75rem;
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    background: #fff;
+    width: 11rem;
+    height: 11rem;
+}
+
+#kc-totp-secret-key {
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--radius);
+    background: var(--bg2);
+    border: 1px solid var(--border-color);
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+    word-break: break-all;
+}
+
+/* ---------------------------------------------------------------- codes de récupération */
+
+.kcRecoveryCodesList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1.5rem;
+    margin: 1rem 0;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--bg2);
+    border: 1px solid var(--border-color);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.kcRecoveryCodesActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.kcRecoveryCodesActions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 999px;
+    border: 1px solid var(--field-border);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kcRecoveryCodesActions button:hover {
+    border-color: var(--primary);
+}
+
+.kcRecoveryCodesConfirmation {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 1rem 0;
+}
+
+/* ---------------------------------------------------------------- textes libres des pages Keycloak */
+
+#kc-content-wrapper > p,
+#kc-info-message > p,
+.instruction {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--text2);
+}
+
+#kc-info-message,
+#kc-error-message {
+    display: grid;
+    gap: 1.25rem;
+}
+
+#kc-info-message .instruction strong {
+    color: var(--text);
+}
+
+#kc-content-wrapper > p + *,
+#kc-info-message > p + * {
+    margin-top: 0.5rem;
+}
+
+/* « Retour à l'application » et liens d'action des pages info/erreur : en bouton secondaire. */
+#kc-info-message > p > a,
+#kc-error-message > p > a,
+#kc-content-wrapper > p > a#backToApplication {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7em 1.4em;
+    border-radius: var(--radius);
+    border: 2px solid var(--primary);
+    color: var(--text);
+    font-weight: 700;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+#kc-info-message > p > a:hover,
+#kc-error-message > p > a:hover,
+#kc-content-wrapper > p > a#backToApplication:hover {
+    text-decoration: none;
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+#kc-terms-text {
+    max-height: 22rem;
+    overflow-y: auto;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--bg2);
+    border: 1px solid var(--border-color);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text2);
+}
+
+.kcSrOnlyClass {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- page qui n'est pas un formulaire */
+
+/* Erreur, info, déconnexion : un écran d'état centré, comme ConnectionErrorScreen. */
+.sy-state-icon {
+    display: grid;
+    place-items: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    margin-bottom: 1.75rem;
+    border-radius: 999px;
+    font-size: 1.5rem;
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    border: 1px solid var(--border-color);
+    color: var(--text2);
+}
+
+.sy-state-icon--error {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger);
+}
+
+.sy-state-icon--success {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--primary);
+}
+
+/* ---------------------------------------------------------------- mouvement */
+
+/* Entrée de la carte : une seule, courte (fade-bottom de synco_app). */
+.sy-panel-inner {
+    animation: sy-rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sy-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sy-panel-inner {
+        animation: none;
+    }
+
+    .kcButtonClass,
+    .kcButtonClass .bi {
+        transition: none;
+    }
+
+    .kcButtonClass.sy-loading::after {
+        animation-duration: 2.4s;
+    }
+}
+
+/* ---------------------------------------------------------------- étroit */
+
+@media (max-width: 56rem) {
+    .sy-root {
+        grid-template-columns: 1fr;
+    }
+
+    .sy-brand {
+        display: none;
+    }
+
+    .sy-panel {
+        padding: 1rem 1.25rem 1.25rem;
+    }
+
+    .sy-panel-logo {
+        display: flex;
+    }
+
+    .sy-panel-main {
+        place-items: start center;
+        padding-block: 2.5rem 2rem;
+    }
+
+    #kc-page-title {
+        font-size: 1.75rem;
+    }
+}
+
+/* Un lien d'action sous un formulaire (déconnexion, info) : détaché du bouton principal. */
+#kc-content-wrapper p:has(> a#backToApplication),
+#kc-content-wrapper form + p:has(> a),
+#kc-info-message > p:has(> a) {
+    margin-top: 0.875rem;
+}
