@@ -5,10 +5,10 @@
     "description": "Thème Keycloak de Synco (Keycloakify)",
     "type": "module",
     "scripts": {
-        "dev": "vite",
-        "build": "tsc && vite build",
+        "dev": "PATH=\"$PWD/tools/bin:$PATH\" vite",
+        "build": "PATH=\"$PWD/tools/bin:$PATH\" tsc && PATH=\"$PWD/tools/bin:$PATH\" vite build",
         "build-keycloak-theme": "npm run build && keycloakify build",
-        "storybook": "storybook dev -p 6006",
+        "storybook": "PATH=\"$PWD/tools/bin:$PATH\" storybook dev -p 6006",
         "format": "prettier . --write"
     },
     "dependencies": {

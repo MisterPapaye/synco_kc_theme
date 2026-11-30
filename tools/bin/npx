@@ -1,0 +1,8 @@
+#!/bin/sh
+# Keycloakify appelle `npx vite` en dur. Dans le flatpak il n'y a que bun :
+# on délègue au vrai npx s'il existe ailleurs dans le PATH, sinon à bunx.
+self_dir=$(cd "$(dirname "$0")" && pwd)
+PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -vxF "$self_dir" | paste -sd: -)
+export PATH
+if command -v npx >/dev/null 2>&1; then exec npx "$@"; fi
+exec bunx "$@"
