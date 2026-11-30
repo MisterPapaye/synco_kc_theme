@@ -58,7 +58,7 @@ export default function Template(props: TemplateProps<KcContext, I18n> & { subti
 
     return (
         <div className={clsx("sy-root", kcClsx("kcLoginClass"))}>
-            <BrandPanel kcContext={kcContext} i18n={i18n} />
+            <BrandPanel />
 
             <main className="sy-panel">
                 <div className="sy-panel-top">

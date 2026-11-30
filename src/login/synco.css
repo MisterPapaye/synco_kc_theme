@@ -46,10 +46,9 @@
 
     /* Le champ de marque reste vert profond dans les deux thèmes, comme sur DesktopLogin. */
     --brand-bg: #062d1f;
-    --brand-ink: #eafff5;
-    --brand-ink2: rgba(234, 255, 245, 0.68);
-    --brand-line: rgba(234, 255, 245, 0.12);
-    --brand-lock: #6ee7b7;
+    --brand-mark: #0a3826;
+    --brand-dot-quiet: #0f4d35;
+    --brand-dot: #1dd796;
 
     --radius: 12px;
     --font: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
@@ -157,120 +156,58 @@ a:hover {
     background: var(--bg);
 }
 
-/* ---------- moitié gauche : un champ de vert profond ---------- */
+/* ---------- moitié gauche : un champ de marque ---------- */
 
+/* Rien à lire : le mot-symbole en rangées, ton sur ton. Les points sont un cran plus clairs que les
+   lettres, un seul est allumé en vert vif. */
 .sy-brand {
     position: sticky;
     top: 0;
     height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    padding: 2.5rem 3rem;
     overflow: hidden;
     background: var(--brand-bg);
-    color: var(--brand-ink);
 }
 
-.sy-brand-logo {
-    height: 2rem;
+.sy-wall {
+    position: absolute;
+    inset: -2rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sy-wall-row {
+    display: flex;
+    gap: 2.5rem;
+    width: max-content;
+    animation: sy-wall-slide 140s linear infinite;
+}
+
+/* Une rangée sur deux part décalée d'une demi-marque et défile dans l'autre sens. */
+.sy-wall-row--rev {
+    margin-left: -9rem;
+    animation-direction: reverse;
+}
+
+.sy-wordmark {
+    flex: none;
+    height: 5.5rem;
     width: auto;
-    align-self: flex-start;
+    color: var(--brand-mark);
 }
 
-.sy-brand-body {
-    margin-top: auto;
+.sy-wordmark-dot {
+    fill: var(--brand-dot-quiet);
 }
 
-.sy-brand-title {
-    font-size: 2.25rem;
-    line-height: 1.1;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    max-width: 14ch;
+.sy-wordmark--lit .sy-wordmark-dot {
+    fill: var(--brand-dot);
 }
 
-.sy-brand-sub {
-    margin-top: 0.875rem;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--brand-ink2);
-    max-width: 34ch;
-}
-
-/* Le fragment déborde à droite et en bas : un morceau de l'app, pas une carte posée au milieu. */
-.sy-fragment {
-    margin-top: 2.25rem;
-    margin-right: -4.5rem;
-    margin-bottom: -4rem;
-    padding-bottom: 3rem;
-    border-radius: 1rem;
-    background: rgba(0, 0, 0, 0.28);
-    border: 1px solid var(--brand-line);
-}
-
-.sy-fragment-head {
-    display: flex;
-    align-items: center;
-    gap: 0.875rem;
-    padding: 0.875rem 1.25rem;
-    border-bottom: 1px solid var(--brand-line);
-    font-size: 0.8125rem;
-}
-
-.sy-fragment-channel {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.125rem;
-    font-weight: 700;
-}
-
-.sy-fragment-lock {
-    color: var(--brand-lock);
-    font-size: 0.75rem;
-    white-space: nowrap;
-}
-
-.sy-fragment-msgs {
-    display: grid;
-    gap: 1.125rem;
-    padding: 1.25rem 1.25rem 0;
-}
-
-.sy-fragment-msgs li {
-    display: flex;
-    gap: 0.75rem;
-}
-
-.sy-msg-meta {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    font-size: 0.8125rem;
-}
-
-.sy-msg-meta time {
-    font-size: 0.6875rem;
-    color: var(--brand-ink2);
-    font-variant-numeric: tabular-nums;
-}
-
-.sy-msg-text {
-    margin-top: 0.125rem;
-    font-size: 0.875rem;
-    line-height: 1.45;
-    opacity: 0.9;
-}
-
-.sy-msg-file {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 0.5rem;
-    padding: 0.4rem 0.7rem;
-    border-radius: 0.6rem;
-    border: 1px solid var(--brand-line);
-    font-size: 0.75rem;
-    color: var(--brand-ink2);
+@keyframes sy-wall-slide {
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 /* Initiale sur une teinte pâle propre à chaque personne (identité, pas décor). */
@@ -1301,7 +1238,8 @@ input[type="radio"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .sy-panel-inner {
+    .sy-panel-inner,
+    .sy-wall-row {
         animation: none;
     }
 
