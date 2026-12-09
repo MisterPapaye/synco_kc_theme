@@ -7,7 +7,7 @@
     "scripts": {
         "dev": "PATH=\"$PWD/tools/bin:$PATH\" vite",
         "build": "PATH=\"$PWD/tools/bin:$PATH\" tsc && PATH=\"$PWD/tools/bin:$PATH\" vite build",
-        "build-keycloak-theme": "npm run build && keycloakify build",
+        "build-keycloak-theme": "bun run build && keycloakify build",
         "storybook": "PATH=\"$PWD/tools/bin:$PATH\" storybook dev -p 6006",
         "format": "prettier . --write"
     },
